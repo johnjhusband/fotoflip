@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Database
+*.db
+
+# macOS
+.DS_Store
+
+# Temporary files
+temp_*.png
+temp_*.jpg
+
+# Output directories
+processed/
+local-test-output/
+no-dalle-output/
+OLD PROCESSED/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+test_out.png

@@ -1,0 +1,7 @@
+Test Product Image:
+- Pink Marc Jacobs handbag
+- Should be processed with:
+  1. OpenAI Vision analysis
+  2. DALL-E 3 generation
+  3. White background
+  4. flippi.ai watermark

@@ -1,0 +1,5 @@
+{
+  "id": 5,
+  "name": "Negative Prompt Emphasis",
+  "prompt": "Luxury handbag product photography on pure white background. DO NOT: add shadows, gradients, patterns, textures, or any background elements. DO NOT: alter product shape, add extra bags, or modify design. ONLY: place existing handbag on solid white (#FFFFFF) background. Preserve all original details. Professional catalog photography style."
+}

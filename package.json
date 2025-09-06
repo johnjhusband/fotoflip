@@ -1,0 +1,44 @@
+{
+  "name": "fotoflip",
+  "version": "1.0.0",
+  "description": "Local batch photo branding desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --mac"
+  },
+  "keywords": [
+    "photo",
+    "branding",
+    "batch",
+    "processing"
+  ],
+  "author": "Flippi",
+  "license": "MIT",
+  "devDependencies": {
+    "dotenv": "^17.2.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
+    "electron-store": "^8.1.0",
+    "openai": "^4.24.0",
+    "sharp": "^0.33.1",
+    "sqlite3": "^5.1.6",
+    "winston": "^3.11.0"
+  },
+  "build": {
+    "appId": "com.flippi.fotoflip",
+    "productName": "FotoFlip",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.photography",
+      "icon": "assets/icon.png"
+    }
+  }
+}

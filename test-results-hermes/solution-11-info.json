@@ -1,0 +1,45 @@
+{
+  "id": 11,
+  "name": "Split Pipeline with Local BG Removal",
+  "description": "Separates background removal (local) from beautification (OpenAI) to prevent hallucinations",
+  "steps": {
+    "step1": {
+      "name": "Local Background Removal",
+      "tool": "rembg + Sharp",
+      "process": [
+        "Use rembg to create high-res mask with 2-3px feather",
+        "Composite bag on pure #FFFFFF with Sharp",
+        "Resize to 1024x1024 with contain fit"
+      ]
+    },
+    "step2": {
+      "name": "OpenAI Beautify (Restricted Scope)",
+      "endpoint": "images.edits",
+      "inputs": {
+        "image": "Already has white background from Step 1",
+        "mask": "Full white canvas (prevents background edits)"
+      },
+      "prompt": "Keep background pure solid white (#FFFFFF), no shadows or patterns. Do not add or remove objects. One bag only. Preserve exact shape, stitching, logos, metallic hardware, and texture. Enhance gently: natural light balance, slight contrast boost, subtle clarity. Sharpen logos and hardware; slightly smooth only harsh wrinkles. Do not crop or distort proportions. Center bag; fill 70–80% of square frame."
+    },
+    "step3": {
+      "name": "Post-Processing",
+      "validations": [
+        "BG validator: sample grid pixels → if deviation from #FFFFFF > 2%, recomposite",
+        "Logo clarity: unsharp mask on text/hardware (radius 0.8, amount 0.6)",
+        "Consistency: auto-scale bag to ~75% frame",
+        "Watermark: flippi.ai ♻️ bottom-right, 60% gray, 24px inset"
+      ]
+    }
+  },
+  "guardrails": {
+    "one_bag_check": "Connected components count = 1",
+    "aspect_check": "Aspect ratio delta ≤ 5% vs original",
+    "retry_logic": "If fail → re-run once with Preserve prompt",
+    "fallback": "If fail again → keep local rembg output + mild Sharp adjustments"
+  },
+  "advantages": [
+    "Split responsibilities: local handles BG (deterministic), OpenAI handles polish",
+    "Guards enforce Hermès-style consistency",
+    "Always delivers usable output"
+  ]
+}
